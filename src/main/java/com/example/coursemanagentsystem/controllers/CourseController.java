@@ -36,12 +36,13 @@ public class CourseController {
 
     @GetMapping("/{id}")
     public ResponseEntity<ApiResponse<Course>> getCourseById(@PathVariable int id) {
-        Course course = courseService.getCourseById(id);
-        if (course == null) {
+        try {
+            Course course = courseService.getCourseById(id);
+            return ResponseEntity.ok(new ApiResponse<>(true, "Fetched course successfully", course));
+        } catch (RuntimeException e) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                    .body(new ApiResponse<>(false, "Course not found", null));
+                    .body(ApiResponse.error(e.getMessage()));
         }
-        return ResponseEntity.ok(new ApiResponse<>(true, "Fetched course successfully", course));
     }
 
     @PostMapping
@@ -53,21 +54,23 @@ public class CourseController {
 
     @PutMapping("/{id}")
     public ResponseEntity<ApiResponse<Course>> updateCourse(@PathVariable int id, @RequestBody Course course) {
-        Course updated = courseService.updateCourse(id, course);
-        if (updated == null) {
+        try {
+            Course updated = courseService.updateCourse(id, course);
+            return ResponseEntity.ok(new ApiResponse<>(true, "Course updated successfully", updated));
+        } catch (RuntimeException e) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                    .body(new ApiResponse<>(false, "Course not found", null));
+                    .body(ApiResponse.error(e.getMessage()));
         }
-        return ResponseEntity.ok(new ApiResponse<>(true, "Course updated successfully", updated));
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<ApiResponse<Course>> deleteCourseById(@PathVariable int id) {
-        Course deleted = courseService.deleteCourseById(id);
-        if (deleted == null) {
+        try {
+            Course deleted = courseService.deleteCourseById(id);
+            return ResponseEntity.ok(new ApiResponse<>(true, "Course deleted successfully", deleted));
+        } catch (RuntimeException e) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                    .body(new ApiResponse<>(false, "Course not found", null));
+                    .body(ApiResponse.error(e.getMessage()));
         }
-        return ResponseEntity.ok(new ApiResponse<>(true, "Course deleted successfully", deleted));
     }
 }

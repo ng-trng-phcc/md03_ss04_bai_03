@@ -22,7 +22,8 @@ public class CourseService {
     }
 
     public Course getCourseById(int id) {
-        return courseRepository.findById(id);
+        return courseRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Course not found"));
     }
 
     public Course createCourse(Course course) {
@@ -30,10 +31,14 @@ public class CourseService {
     }
 
     public Course updateCourse(int id, Course course) {
-        return courseRepository.update(id, course);
+        Course result = courseRepository.update(id, course);
+        if (result == null) throw new RuntimeException("Course not found");
+        return result;
     }
 
     public Course deleteCourseById(int id) {
-        return courseRepository.deleteById(id);
+        Course result = courseRepository.deleteById(id);
+        if (result == null) throw new RuntimeException("Course not found");
+        return result;
     }
 }

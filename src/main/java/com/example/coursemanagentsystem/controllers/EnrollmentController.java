@@ -36,12 +36,13 @@ public class EnrollmentController {
 
     @GetMapping("/{id}")
     public ResponseEntity<ApiResponse<Enrollment>> getEnrollmentById(@PathVariable int id) {
-        Enrollment enrollment = enrollmentService.getEnrollmentById(id);
-        if (enrollment == null) {
+        try {
+            Enrollment enrollment = enrollmentService.getEnrollmentById(id);
+            return ResponseEntity.ok(new ApiResponse<>(true, "Fetched enrollment successfully", enrollment));
+        } catch (RuntimeException e) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                    .body(new ApiResponse<>(false, "Enrollment not found", null));
+                    .body(ApiResponse.error(e.getMessage()));
         }
-        return ResponseEntity.ok(new ApiResponse<>(true, "Fetched enrollment successfully", enrollment));
     }
 
     @PostMapping
@@ -53,21 +54,23 @@ public class EnrollmentController {
 
     @PutMapping("/{id}")
     public ResponseEntity<ApiResponse<Enrollment>> updateEnrollment(@PathVariable int id, @RequestBody Enrollment enrollment) {
-        Enrollment updated = enrollmentService.updateEnrollment(id, enrollment);
-        if (updated == null) {
+        try {
+            Enrollment updated = enrollmentService.updateEnrollment(id, enrollment);
+            return ResponseEntity.ok(new ApiResponse<>(true, "Enrollment updated successfully", updated));
+        } catch (RuntimeException e) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                    .body(new ApiResponse<>(false, "Enrollment not found", null));
+                    .body(ApiResponse.error(e.getMessage()));
         }
-        return ResponseEntity.ok(new ApiResponse<>(true, "Enrollment updated successfully", updated));
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<ApiResponse<Enrollment>> deleteEnrollmentById(@PathVariable int id) {
-        Enrollment deleted = enrollmentService.deleteEnrollmentById(id);
-        if (deleted == null) {
+        try {
+            Enrollment deleted = enrollmentService.deleteEnrollmentById(id);
+            return ResponseEntity.ok(new ApiResponse<>(true, "Enrollment deleted successfully", deleted));
+        } catch (RuntimeException e) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                    .body(new ApiResponse<>(false, "Enrollment not found", null));
+                    .body(ApiResponse.error(e.getMessage()));
         }
-        return ResponseEntity.ok(new ApiResponse<>(true, "Enrollment deleted successfully", deleted));
     }
 }

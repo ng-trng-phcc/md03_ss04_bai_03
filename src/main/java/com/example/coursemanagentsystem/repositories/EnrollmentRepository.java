@@ -5,6 +5,7 @@ import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public class EnrollmentRepository {
@@ -20,24 +21,21 @@ public class EnrollmentRepository {
         return enrollments;
     }
 
-    public Enrollment findById(int id) {
+    public Optional<Enrollment> findById(int id) {
         return enrollments.stream()
                 .filter(e -> e.getId() == id)
-                .findFirst()
-                .orElse(null);
+                .findFirst();
     }
 
     public Enrollment create(Enrollment enrollment) {
         int nextId = enrollments.stream().mapToInt(Enrollment::getId).max().orElse(0) + 1;
-
         enrollment.setId(nextId);
         enrollments.add(enrollment);
         return enrollment;
     }
 
     public Enrollment update(int id, Enrollment enrollment) {
-        Enrollment existing = findById(id);
-
+        Enrollment existing = findById(id).orElse(null);
         if (existing == null) return null;
         existing.setStudentName(enrollment.getStudentName());
         existing.setCourseId(enrollment.getCourseId());
@@ -45,8 +43,7 @@ public class EnrollmentRepository {
     }
 
     public Enrollment deleteById(int id) {
-        Enrollment existing = findById(id);
-
+        Enrollment existing = findById(id).orElse(null);
         if (existing == null) return null;
         enrollments.remove(existing);
         return existing;

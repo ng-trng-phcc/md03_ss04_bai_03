@@ -36,12 +36,13 @@ public class InstructorController {
 
     @GetMapping("/{id}")
     public ResponseEntity<ApiResponse<Instructor>> getInstructorById(@PathVariable int id) {
-        Instructor instructor = instructorService.getInstructorById(id);
-        if (instructor == null) {
+        try {
+            Instructor instructor = instructorService.getInstructorById(id);
+            return ResponseEntity.ok(new ApiResponse<>(true, "Fetched instructor successfully", instructor));
+        } catch (RuntimeException e) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                    .body(new ApiResponse<>(false, "Instructor not found", null));
+                    .body(ApiResponse.error(e.getMessage()));
         }
-        return ResponseEntity.ok(new ApiResponse<>(true, "Fetched instructor successfully", instructor));
     }
 
     @PostMapping
@@ -53,21 +54,23 @@ public class InstructorController {
 
     @PutMapping("/{id}")
     public ResponseEntity<ApiResponse<Instructor>> updateInstructor(@PathVariable int id, @RequestBody Instructor instructor) {
-        Instructor updated = instructorService.updateInstructor(id, instructor);
-        if (updated == null) {
+        try {
+            Instructor updated = instructorService.updateInstructor(id, instructor);
+            return ResponseEntity.ok(new ApiResponse<>(true, "Instructor updated successfully", updated));
+        } catch (RuntimeException e) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                    .body(new ApiResponse<>(false, "Instructor not found", null));
+                    .body(ApiResponse.error(e.getMessage()));
         }
-        return ResponseEntity.ok(new ApiResponse<>(true, "Instructor updated successfully", updated));
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<ApiResponse<Instructor>> deleteInstructorById(@PathVariable int id) {
-        Instructor deleted = instructorService.deleteInstructorById(id);
-        if (deleted == null) {
+        try {
+            Instructor deleted = instructorService.deleteInstructorById(id);
+            return ResponseEntity.ok(new ApiResponse<>(true, "Instructor deleted successfully", deleted));
+        } catch (RuntimeException e) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                    .body(new ApiResponse<>(false, "Instructor not found", null));
+                    .body(ApiResponse.error(e.getMessage()));
         }
-        return ResponseEntity.ok(new ApiResponse<>(true, "Instructor deleted successfully", deleted));
     }
 }

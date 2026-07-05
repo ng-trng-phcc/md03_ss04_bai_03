@@ -22,7 +22,8 @@ public class EnrollmentService {
     }
 
     public Enrollment getEnrollmentById(int id) {
-        return enrollmentRepository.findById(id);
+        return enrollmentRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Enrollment not found"));
     }
 
     public Enrollment createEnrollment(Enrollment enrollment) {
@@ -30,10 +31,14 @@ public class EnrollmentService {
     }
 
     public Enrollment updateEnrollment(int id, Enrollment enrollment) {
-        return enrollmentRepository.update(id, enrollment);
+        Enrollment result = enrollmentRepository.update(id, enrollment);
+        if (result == null) throw new RuntimeException("Enrollment not found");
+        return result;
     }
 
     public Enrollment deleteEnrollmentById(int id) {
-        return enrollmentRepository.deleteById(id);
+        Enrollment result = enrollmentRepository.deleteById(id);
+        if (result == null) throw new RuntimeException("Enrollment not found");
+        return result;
     }
 }
