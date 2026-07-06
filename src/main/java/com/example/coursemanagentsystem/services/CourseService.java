@@ -23,18 +23,22 @@ public class CourseService {
     }
 
     public Course createCourse(Course course) {
-        return courseRepository.create(course);
+        return courseRepository.save(course);
     }
 
     public Course updateCourse(Long id, Course course) {
-        Course result = courseRepository.update(id, course);
-        if (result == null) throw new RuntimeException("Course not found");
-        return result;
+        Course existing = courseRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Course not found"));
+        existing.setTitle(course.getTitle());
+        existing.setStatus(course.getStatus());
+        existing.setInstructor(course.getInstructor());
+        return courseRepository.save(existing);
     }
 
-    public Course deleteCourseById(Long id) {
-        Course result = courseRepository.deleteById(id);
-        if (result == null) throw new RuntimeException("Course not found");
-        return result;
+    public void deleteCourseById(Long id) {
+        if (!courseRepository.existsById(id)) {
+            throw new RuntimeException("Course not found");
+        }
+        courseRepository.deleteById(id);
     }
 }

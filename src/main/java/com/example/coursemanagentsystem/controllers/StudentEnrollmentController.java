@@ -53,10 +53,10 @@ public class StudentEnrollmentController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<ApiResponse<StudentEnrollment>> deleteEnrollmentById(@PathVariable Long id) {
+    public ResponseEntity<ApiResponse<Void>> deleteEnrollmentById(@PathVariable Long id) {
         try {
-            StudentEnrollment deleted = enrollmentService.deleteEnrollmentById(id);
-            return ResponseEntity.ok(new ApiResponse<>(true, "Enrollment deleted successfully", deleted));
+            enrollmentService.deleteEnrollmentById(id);
+            return ResponseEntity.ok(new ApiResponse<>(true, "Enrollment deleted successfully", null));
         } catch (RuntimeException e) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND)
                     .body(ApiResponse.error(e.getMessage()));

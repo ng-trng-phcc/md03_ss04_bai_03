@@ -6,14 +6,7 @@ import com.example.coursemanagentsystem.services.CourseService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -60,10 +53,10 @@ public class CourseController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<ApiResponse<Course>> deleteCourseById(@PathVariable Long id) {
+    public ResponseEntity<ApiResponse<Void>> deleteCourseById(@PathVariable Long id) {
         try {
-            Course deleted = courseService.deleteCourseById(id);
-            return ResponseEntity.ok(new ApiResponse<>(true, "Course deleted successfully", deleted));
+            courseService.deleteCourseById(id);
+            return ResponseEntity.ok(new ApiResponse<>(true, "Course deleted successfully", null));
         } catch (RuntimeException e) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND)
                     .body(ApiResponse.error(e.getMessage()));

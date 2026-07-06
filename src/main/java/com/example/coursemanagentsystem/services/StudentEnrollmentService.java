@@ -23,18 +23,21 @@ public class StudentEnrollmentService {
     }
 
     public StudentEnrollment createEnrollment(StudentEnrollment enrollment) {
-        return enrollmentRepository.create(enrollment);
+        return enrollmentRepository.save(enrollment);
     }
 
     public StudentEnrollment updateEnrollment(Long id, StudentEnrollment enrollment) {
-        StudentEnrollment result = enrollmentRepository.update(id, enrollment);
-        if (result == null) throw new RuntimeException("Enrollment not found");
-        return result;
+        StudentEnrollment existing = enrollmentRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Enrollment not found"));
+        existing.setStudent(enrollment.getStudent());
+        existing.setCourse(enrollment.getCourse());
+        return enrollmentRepository.save(existing);
     }
 
-    public StudentEnrollment deleteEnrollmentById(Long id) {
-        StudentEnrollment result = enrollmentRepository.deleteById(id);
-        if (result == null) throw new RuntimeException("Enrollment not found");
-        return result;
+    public void deleteEnrollmentById(Long id) {
+        if (!enrollmentRepository.existsById(id)) {
+            throw new RuntimeException("Enrollment not found");
+        }
+        enrollmentRepository.deleteById(id);
     }
 }

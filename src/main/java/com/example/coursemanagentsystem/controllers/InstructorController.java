@@ -1,19 +1,13 @@
 package com.example.coursemanagentsystem.controllers;
 
 import com.example.coursemanagentsystem.dto.ApiResponse;
+import com.example.coursemanagentsystem.dto.InstructorCreateRequest;
 import com.example.coursemanagentsystem.models.Instructor;
 import com.example.coursemanagentsystem.services.InstructorService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -42,8 +36,8 @@ public class InstructorController {
     }
 
     @PostMapping
-    public ResponseEntity<ApiResponse<Instructor>> createInstructor(@RequestBody Instructor instructor) {
-        Instructor created = instructorService.createInstructor(instructor);
+    public ResponseEntity<ApiResponse<Instructor>> createInstructor(@RequestBody InstructorCreateRequest req) {
+        Instructor created = instructorService.createInstructor(req);
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(new ApiResponse<>(true, "Instructor created successfully", created));
     }
@@ -60,10 +54,10 @@ public class InstructorController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<ApiResponse<Instructor>> deleteInstructorById(@PathVariable Long id) {
+    public ResponseEntity<ApiResponse<Void>> deleteInstructorById(@PathVariable Long id) {
         try {
-            Instructor deleted = instructorService.deleteInstructorById(id);
-            return ResponseEntity.ok(new ApiResponse<>(true, "Instructor deleted successfully", deleted));
+            instructorService.deleteInstructorById(id);
+            return ResponseEntity.ok(new ApiResponse<>(true, "Instructor deleted successfully", null));
         } catch (RuntimeException e) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND)
                     .body(ApiResponse.error(e.getMessage()));
