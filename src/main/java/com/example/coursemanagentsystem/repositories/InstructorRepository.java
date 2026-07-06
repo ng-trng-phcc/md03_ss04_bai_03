@@ -12,9 +12,9 @@ public class InstructorRepository {
     private final List<Instructor> instructors = new ArrayList<>();
 
     public InstructorRepository() {
-        instructors.add(new Instructor(1L, "Nguyen Van A", "a@gmail.com"));
-        instructors.add(new Instructor(2L, "Tran Thi B", "b@gmail.com"));
-        instructors.add(new Instructor(3L, "Le Van C", "c@gmail.com"));
+        instructors.add(new Instructor(1L, "Nguyen Van A", "a@gmail.com", null));
+        instructors.add(new Instructor(2L, "Tran Thi B", "b@gmail.com", null));
+        instructors.add(new Instructor(3L, "Le Van C", "c@gmail.com", null));
     }
 
     public List<Instructor> findAll() {

@@ -2,6 +2,7 @@ package com.example.coursemanagentsystem.repositories;
 
 import com.example.coursemanagentsystem.models.Course;
 import com.example.coursemanagentsystem.models.CourseStatus;
+import com.example.coursemanagentsystem.models.Instructor;
 import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;
@@ -13,9 +14,13 @@ public class CourseRepository {
     private final List<Course> courses = new ArrayList<>();
 
     public CourseRepository() {
-        courses.add(new Course(1L, "Java Spring Boot", CourseStatus.ACTIVE, 1L));
-        courses.add(new Course(2L, "React Fundamentals", CourseStatus.ACTIVE, 2L));
-        courses.add(new Course(3L, "Database Design", CourseStatus.INACTIVE, 3L));
+        Instructor instructor1 = new Instructor(1L, "Nguyen Van A", "a@gmail.com", null);
+        Instructor instructor2 = new Instructor(2L, "Tran Thi B", "b@gmail.com", null);
+        Instructor instructor3 = new Instructor(3L, "Le Van C", "c@gmail.com", null);
+
+        courses.add(new Course(1L, "Java Spring Boot", CourseStatus.ACTIVE, instructor1, null));
+        courses.add(new Course(2L, "React Fundamentals", CourseStatus.ACTIVE, instructor2, null));
+        courses.add(new Course(3L, "Database Design", CourseStatus.INACTIVE, instructor3, null));
     }
 
     public List<Course> findAll() {
@@ -40,7 +45,7 @@ public class CourseRepository {
         if (existing == null) return null;
         existing.setTitle(course.getTitle());
         existing.setStatus(course.getStatus());
-        existing.setInstructorId(course.getInstructorId());
+        existing.setInstructor(course.getInstructor());
         return existing;
     }
 

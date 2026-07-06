@@ -3,7 +3,7 @@ package com.example.coursemanagentsystem.controllers;
 import com.example.coursemanagentsystem.dto.ApiResponse;
 import com.example.coursemanagentsystem.models.Course;
 import com.example.coursemanagentsystem.services.CourseService;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -19,14 +19,10 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/courses")
+@RequiredArgsConstructor
 public class CourseController {
 
     private final CourseService courseService;
-
-    @Autowired
-    public CourseController(CourseService courseService) {
-        this.courseService = courseService;
-    }
 
     @GetMapping
     public ResponseEntity<ApiResponse<List<Course>>> getAllCourses() {
