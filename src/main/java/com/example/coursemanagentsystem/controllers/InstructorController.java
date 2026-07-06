@@ -35,7 +35,7 @@ public class InstructorController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<ApiResponse<Instructor>> getInstructorById(@PathVariable int id) {
+    public ResponseEntity<ApiResponse<Instructor>> getInstructorById(@PathVariable Long id) {
         try {
             Instructor instructor = instructorService.getInstructorById(id);
             return ResponseEntity.ok(new ApiResponse<>(true, "Fetched instructor successfully", instructor));
@@ -53,7 +53,7 @@ public class InstructorController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<ApiResponse<Instructor>> updateInstructor(@PathVariable int id, @RequestBody Instructor instructor) {
+    public ResponseEntity<ApiResponse<Instructor>> updateInstructor(@PathVariable Long id, @RequestBody Instructor instructor) {
         try {
             Instructor updated = instructorService.updateInstructor(id, instructor);
             return ResponseEntity.ok(new ApiResponse<>(true, "Instructor updated successfully", updated));
@@ -64,7 +64,7 @@ public class InstructorController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<ApiResponse<Instructor>> deleteInstructorById(@PathVariable int id) {
+    public ResponseEntity<ApiResponse<Instructor>> deleteInstructorById(@PathVariable Long id) {
         try {
             Instructor deleted = instructorService.deleteInstructorById(id);
             return ResponseEntity.ok(new ApiResponse<>(true, "Instructor deleted successfully", deleted));

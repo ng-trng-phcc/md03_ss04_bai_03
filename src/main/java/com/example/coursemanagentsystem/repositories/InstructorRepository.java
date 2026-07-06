@@ -12,29 +12,29 @@ public class InstructorRepository {
     private final List<Instructor> instructors = new ArrayList<>();
 
     public InstructorRepository() {
-        instructors.add(new Instructor(1, "Nguyen Van A", "a@gmail.com"));
-        instructors.add(new Instructor(2, "Tran Thi B", "b@gmail.com"));
-        instructors.add(new Instructor(3, "Le Van C", "c@gmail.com"));
+        instructors.add(new Instructor(1L, "Nguyen Van A", "a@gmail.com"));
+        instructors.add(new Instructor(2L, "Tran Thi B", "b@gmail.com"));
+        instructors.add(new Instructor(3L, "Le Van C", "c@gmail.com"));
     }
 
     public List<Instructor> findAll() {
         return instructors;
     }
 
-    public Optional<Instructor> findById(int id) {
+    public Optional<Instructor> findById(Long id) {
         return instructors.stream()
-                .filter(i -> i.getId() == id)
+                .filter(i -> i.getId().equals(id))
                 .findFirst();
     }
 
     public Instructor create(Instructor instructor) {
-        int nextId = instructors.stream().mapToInt(Instructor::getId).max().orElse(0) + 1;
+        Long nextId = instructors.stream().mapToLong(Instructor::getId).max().orElse(0) + 1;
         instructor.setId(nextId);
         instructors.add(instructor);
         return instructor;
     }
 
-    public Instructor update(int id, Instructor instructor) {
+    public Instructor update(Long id, Instructor instructor) {
         Instructor existing = findById(id).orElse(null);
         if (existing == null) return null;
         existing.setName(instructor.getName());
@@ -42,7 +42,7 @@ public class InstructorRepository {
         return existing;
     }
 
-    public Instructor deleteById(int id) {
+    public Instructor deleteById(Long id) {
         Instructor existing = findById(id).orElse(null);
         if (existing == null) return null;
         instructors.remove(existing);

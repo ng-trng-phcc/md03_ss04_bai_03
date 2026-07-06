@@ -1,6 +1,7 @@
 package com.example.coursemanagentsystem.repositories;
 
 import com.example.coursemanagentsystem.models.Course;
+import com.example.coursemanagentsystem.models.CourseStatus;
 import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;
@@ -12,29 +13,29 @@ public class CourseRepository {
     private final List<Course> courses = new ArrayList<>();
 
     public CourseRepository() {
-        courses.add(new Course(1, "Java Spring Boot", "ACTIVE", 1));
-        courses.add(new Course(2, "React Fundamentals", "ACTIVE", 2));
-        courses.add(new Course(3, "Database Design", "INACTIVE", 3));
+        courses.add(new Course(1L, "Java Spring Boot", CourseStatus.ACTIVE, 1L));
+        courses.add(new Course(2L, "React Fundamentals", CourseStatus.ACTIVE, 2L));
+        courses.add(new Course(3L, "Database Design", CourseStatus.INACTIVE, 3L));
     }
 
     public List<Course> findAll() {
         return courses;
     }
 
-    public Optional<Course> findById(int id) {
+    public Optional<Course> findById(Long id) {
         return courses.stream()
-                .filter(c -> c.getId() == id)
+                .filter(c -> c.getId().equals(id))
                 .findFirst();
     }
 
     public Course create(Course course) {
-        int nextId = courses.stream().mapToInt(Course::getId).max().orElse(0) + 1;
+        Long nextId = courses.stream().mapToLong(Course::getId).max().orElse(0) + 1;
         course.setId(nextId);
         courses.add(course);
         return course;
     }
 
-    public Course update(int id, Course course) {
+    public Course update(Long id, Course course) {
         Course existing = findById(id).orElse(null);
         if (existing == null) return null;
         existing.setTitle(course.getTitle());
@@ -43,7 +44,7 @@ public class CourseRepository {
         return existing;
     }
 
-    public Course deleteById(int id) {
+    public Course deleteById(Long id) {
         Course existing = findById(id).orElse(null);
         if (existing == null) return null;
         courses.remove(existing);

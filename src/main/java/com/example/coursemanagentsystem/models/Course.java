@@ -1,5 +1,6 @@
 package com.example.coursemanagentsystem.models;
 
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -7,9 +8,20 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 @Data
+@Entity
+@Table(name = "courses")
 public class Course {
-    private Integer id;
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false)
     private String title;
-    private String status;
-    private Integer instructorId;
+
+    @Enumerated(EnumType.STRING)
+    private CourseStatus status;
+
+    @Column(nullable = false)
+    private Long instructorId;
 }

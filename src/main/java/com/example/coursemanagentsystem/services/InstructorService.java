@@ -21,7 +21,7 @@ public class InstructorService {
         return instructorRepository.findAll();
     }
 
-    public Instructor getInstructorById(int id) {
+    public Instructor getInstructorById(Long id) {
         return instructorRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Instructor not found"));
     }
@@ -30,13 +30,13 @@ public class InstructorService {
         return instructorRepository.create(instructor);
     }
 
-    public Instructor updateInstructor(int id, Instructor instructor) {
+    public Instructor updateInstructor(Long id, Instructor instructor) {
         Instructor result = instructorRepository.update(id, instructor);
         if (result == null) throw new RuntimeException("Instructor not found");
         return result;
     }
 
-    public Instructor deleteInstructorById(int id) {
+    public Instructor deleteInstructorById(Long id) {
         Instructor result = instructorRepository.deleteById(id);
         if (result == null) throw new RuntimeException("Instructor not found");
         return result;
